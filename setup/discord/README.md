@@ -29,3 +29,15 @@ This local MCP server uses a Discord bot for one server. It can list readable te
    ```
 
 6. Start a fresh session and run `list_channels`. Check that it returns the expected channels from the configured server. Use `read_messages` on a channel you intend to read. Use `send_message` only when explicitly requested for the destination.
+
+## Read every visible text channel
+
+The server ID is enough to discover channels; a user does not need to supply each channel ID. With the configured MCP server, call `list_channels`, then `read_messages` for every returned channel. To read the full history, request up to 100 messages at a time and pass the oldest message ID from each batch as `before` in the next call. Stop when a batch has fewer than 100 messages. This covers the text and announcement channels visible to the bot; threads require separate discovery.
+
+If the MCP connection returns `401`, check the bot token stored in Windows Credential Manager and restart the MCP session after correcting it. A direct Discord API check can distinguish an MCP credential problem from a revoked token. Read the token from the credential store without printing it, then make these **GET** requests with `Authorization: Bot <token>` and a `User-Agent` header:
+
+1. `/api/v10/users/@me` — confirm that the token authenticates as the expected bot.
+2. `/api/v10/guilds/<server-id>/channels` — discover the server's channels. Select channel types `0` (text) and `5` (announcement).
+3. `/api/v10/channels/<channel-id>/messages?limit=100` — read each channel. Repeat with `&before=<oldest-message-id>` until fewer than 100 messages return.
+
+Keep the token out of command arguments, logs, chat transcripts, and the repository. Do not publish message contents or server-specific IDs in this setup guide. A transient API error can be retried; an MCP `401` still needs its stored credential fixed. Posting is a separate action and requires an explicit request naming the destination.
