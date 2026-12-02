@@ -1,6 +1,6 @@
 # Agent Skills Hub
 
-> **Moved:** this hub now lives at [palaprut/agent-hub](https://github.com/palaprut/agent-hub) (private), which stores skills and agents in harness-neutral formats. This repository is no longer updated.
+> The private [agent-hub](https://github.com/palaprut/agent-hub) stores the harness-neutral source. This public hub includes the reusable skills and Codex profiles listed below.
 
 A public, agent-readable collection of skills installed by `palaprut`. Each installable skill is in `skills/<name>/SKILL.md`. AI agents can read those files directly from GitHub, and agents supported by the [skills CLI](https://www.skills.sh/docs) can install them with:
 
@@ -23,6 +23,8 @@ npx skills@latest add palaprut/agent-skills-hub --skill teach
 | `grill-with-docs` | Interview and create supporting design documents |
 | `handoff` | Summarize a session for another agent |
 | `implement` | Implement work from a spec or tickets |
+| [`inventor`](skills/inventor/SKILL.md) | Automate Autodesk Inventor with safe COM helpers |
+| [`mech-cad`](skills/mech-cad/SKILL.md) | Follow a mechanical CAD workflow and consult manual review references |
 | `retro` | Review a coding session for process improvements |
 | `skill-hub-sync` | Install a requested skill and sync it to this hub |
 | `teach` | Build lessons and learning records |
@@ -40,7 +42,9 @@ The hub also backs up user-level agent profiles that can be reused across projec
 
 - [inventor](agents/codex/inventor.toml) handles Autodesk Inventor CAD work on Windows. It asks before starting CAD work when required design inputs are missing or unclear. It handles trivial, reversible edits directly and uses Copilot CLI for bounded tasks with several steps. Its [workflow helper](agents/codex/inventor-workflow.ps1) records the chosen route and verifies the requested output files before delivery. It requires kilograms, fully defined sketches and features, native assembly constraints, and final verification of saved files.
 
-To restore the profile, copy the TOML profile and PowerShell helper together to the Codex agents directory. Follow the [Inventor setup](setup/inventor/README.md) for the CLI and COM prerequisites.
+- [cad-reviewer](agents/codex/cad-reviewer.toml) performs read-only CAD design reviews when explicitly requested. The user decides what to fix.
+
+To restore the `inventor` profile, copy the TOML profile and PowerShell helper together to the Codex agents directory. Follow the [Inventor setup](setup/inventor/README.md) for the CLI and COM prerequisites.
 
 ## Setup guides
 
@@ -49,7 +53,7 @@ To restore the profile, copy the TOML profile and PowerShell helper together to 
 
 ## Source and license
 
-The original skills in this hub originated from [mattpocock/skills](https://github.com/mattpocock/skills). This hub collects installed copies; it does not claim authorship. The upstream MIT license and copyright notice are included in [LICENSE](LICENSE). Check upstream for newer versions. `skill-hub-sync` was created for this hub.
+The original skills in this hub originated from [mattpocock/skills](https://github.com/mattpocock/skills). This hub collects installed copies; it does not claim authorship. The upstream MIT license and copyright notice are included in [LICENSE](LICENSE). Check upstream for newer versions. `skill-hub-sync`, `mech-cad`, and `inventor` were created for the user's agent hubs.
 
 [`find-skills`](skills/find-skills/SKILL.md) is from [Vercel Labs](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) and includes its [MIT license and copyright notice](skills/find-skills/LICENSE).
 
